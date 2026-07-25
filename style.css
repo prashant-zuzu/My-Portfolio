@@ -240,74 +240,216 @@ color:#00d4ff;
         HERO
 =========================== */
 
+/* ================= HERO ================= */
+
 .hero{
 
-height:100vh;
+    min-height:100vh;
 
-display:flex;
+    display:flex;
 
-justify-content:center;
+    justify-content:center;
 
-align-items:center;
+    align-items:center;
 
-padding:120px 30px;
+    padding:120px 7%;
 
 }
+
+/* Main Glass Panel */
+
+.hero-card{
+    position: relative;
+
+    width: 100%;
+    max-width: 1200px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 60px;
+    gap: 40px;
+
+    overflow: visible;   /* hidden नहीं होना चाहिए */
+}
+
+/* Left Image */
+
+.hero-image{
+    flex: 0 0 420px;
+height: 500px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+
+    position: relative;
+}
+.hero-image img{
+
+    width: 500px;
+
+    height: auto;
+
+    object-fit: contain;
+
+    position: absolute;
+
+    left: -70px;     /* फोटो बाहर निकलेगी */
+    top: 0px;
+    bottom: 0px;   /* थोड़ा नीचे आएगी */
+
+    z-index: 5;
+
+    filter:
+        drop-shadow(0 0 35px rgba(0,212,255,.45))
+        drop-shadow(0 20px 40px rgba(0,0,0,.35));
+
+}
+.hero-image::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:300px;
+    height:300px;
+
+    background:#00d4ff;
+
+    border-radius:50%;
+
+    filter:blur(120px);
+
+    opacity:.35;
+
+    left:40px;
+    top:80px;
+
+    z-index:1;
+
+}
+/* Right Content */
+
+.hero-content{
+
+    flex:1;
+
+}
+
+.hero-content h1{
+
+    font-size:82px;
+
+    font-weight:800;
+
+    margin-bottom:15px;
+
+}
+
+.hero-content h2{
+
+    font-size:30px;
+
+    color:#8ee9ff;
+
+    margin-bottom:25px;
+
+    font-weight:500;
+
+}
+
+.hero-content p{
+
+    font-size:18px;
+
+    line-height:1.9;
+
+    color:#dddddd;
+
+    margin-bottom:25px;
+
+}
+
+/* Education */
+
+.education{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    margin-bottom:35px;
+
+    font-size:18px;
+
+}
+
+.education i{
+
+    color:#00d4ff;
+
+}
+
+/* Buttons */
+
+.buttons{
+
+    display:flex;
+
+    gap:20px;
+
+    flex-wrap:wrap;
+
+}
+
+/* Mobile */
+
+@media(max-width:900px){
 
 .hero-card{
 
-width:760px;
+    flex-direction:column;
 
-padding:70px;
+    text-align:center;
 
-text-align:center;
-
-}
-
-.hero-card h4{
-
-color:#7ee8ff;
-
-font-weight:500;
-
-margin-bottom:18px;
-
-letter-spacing:2px;
+    padding:40px;
 
 }
 
-.hero-card h1{
+.hero-content h1{
 
-font-size:100px;
-
-line-height:1.1;
-
-margin-bottom:25px;
-
-font-weight:800;
-
-background:linear-gradient(90deg,#ffffff,#89f7fe,#66a6ff);
-
--webkit-background-clip:text;
-
--webkit-text-fill-color:transparent;
+    font-size:55px;
 
 }
 
-.hero-card p{
+.hero-content h2{
 
-font-size:18px;
-
-line-height:1.9;
-
-color:#d8d8d8;
-
-max-width:600px;
-
-margin:auto;
+    font-size:24px;
 
 }
 
+.education{
+
+    justify-content:center;
+
+}
+
+.buttons{
+
+    justify-content:center;
+
+}
+
+.hero-image img{
+
+    width:260px;
+
+}
+
+}
 /* ===========================
         BUTTONS
 =========================== */
@@ -527,7 +669,47 @@ font-weight:700;
     margin-bottom:30px;
     line-height:1.8;
 }
+.contact-details{
 
+    max-height:0;
+
+    overflow:hidden;
+
+    opacity:0;
+
+    transition:all .5s ease;
+
+    margin-top:20px;
+
+}
+
+.contact-details.show{
+
+    max-height:350px;
+
+    opacity:1;
+
+}
+
+.contact-details p{
+
+    margin:15px 0;
+
+}
+
+.contact-details a{
+
+    color:#7ee8ff;
+
+    text-decoration:none;
+
+}
+
+.contact-details a:hover{
+
+    text-decoration:underline;
+
+}
 /* ===========================
       FOOTER
 =========================== */
